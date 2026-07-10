@@ -13,7 +13,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from _shared import get_ido_connection, print_resume_banner, load_session_history, format_history_context
+from _shared import get_ido_connection, print_resume_banner, load_session_history, format_history_context, get_llm_config
 from _config import make_agent
 
 from ido_client import CallbackPayload, IdoClient
@@ -78,11 +78,7 @@ async def on_resume(task_id: str, payload: CallbackPayload, client: IdoClient) -
         from crewai import LLM
 
         tools = create_tools(IdoToolConfig(client=client, resume="poll"))
-        llm = LLM(
-            model=os.environ.get("LLM_MODEL", "deepseek-v4-pro"),
-            api_key=os.environ.get("DEEPSEEK_API_KEY", os.environ.get("OPENAI_API_KEY", "")),
-            base_url=os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1"),
-        )
+        llm = LLM(**get_llm_config())
         agent = Agent(
             role="Helpful Assistant",
             goal="Help the user by processing their response.",

@@ -46,7 +46,7 @@ else
 endif
 
 # ── Live mode ─────────────────────────────────────────────────
-# Requires env: IDO_API_KEY, IDO_USER_ID, DEEPSEEK_API_KEY
+# Requires env: IDO_API_KEY, IDO_USER_ID, LLM_API_KEY
 #
 # make live                          → notify, all frameworks
 # make live MODE=park                → LLM parks all 4
@@ -54,7 +54,7 @@ endif
 # make live MODE=resume              → poll + LLM resume
 
 MODE_LIVE  = $(or $(MODE),notify)
-LIVE_ENV   = IDO_API_KEY=$(IDO_API_KEY) IDO_USER_ID=$(IDO_USER_ID) DEEPSEEK_API_KEY=$(DEEPSEEK_API_KEY)
+LIVE_ENV   = IDO_API_KEY=$(IDO_API_KEY) IDO_USER_ID=$(IDO_USER_ID) LLM_API_KEY=$(LLM_API_KEY)
 LIVE_RUN   = $(LIVE_ENV) $(PYTEST) -v -s
 
 ifeq ($(FRAMEWORK),)

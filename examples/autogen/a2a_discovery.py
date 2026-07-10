@@ -82,7 +82,7 @@ async def main() -> None:
 
         assistant = AssistantAgent(
             name="assistant",
-            model_client=os.environ.get("LLM_MODEL", "deepseek-v4-pro"),
+            model_client=os.environ.get("LLM_MODEL", ""),
             system_message=(
                 "You are a helpful assistant. Use the IdoGateway A2A agent to "
                 "send an approval surface with a callback URL. The callback is "

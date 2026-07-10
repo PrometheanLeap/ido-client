@@ -31,9 +31,9 @@ WEB_URL = BASE_URL.replace(":8645", ":5173")
 TIMEOUT = int(os.environ.get("IDO_TIMEOUT", "300"))
 
 # LLM config — framework-native clients use these
-LLM_MODEL = os.environ.get("LLM_MODEL", "deepseek-v4-pro")
-LLM_KEY = os.environ.get("DEEPSEEK_API_KEY", os.environ.get("OPENAI_API_KEY", ""))
-LLM_BASE = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1")
+LLM_MODEL = os.environ.get("LLM_MODEL", "")
+LLM_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_BASE = os.environ.get("LLM_BASE_URL", "")
 
 # Prompts — read IDO_SCENARIO from env.  Import _shared.py by path so it
 # does NOT pollute sys.path (which would shadow the crewai package).
@@ -52,7 +52,7 @@ def _require_env():
     if not USER_ID:
         pytest.skip("IDO_USER_ID not set")
     if not LLM_KEY:
-        pytest.skip("DEEPSEEK_API_KEY or OPENAI_API_KEY not set")
+        pytest.skip("LLM_API_KEY not set")
 
 
 @pytest.fixture
@@ -91,7 +91,7 @@ def _make_langchain_llm():
 
 
 def _make_autogen_llm():
-    """Build an AutoGen OpenAI-compatible client for DeepSeek.
+    """Build an AutoGen OpenAI-compatible client.
 
     Non-OpenAI models require explicit ``model_info`` because autogen-ext
     can't resolve them from its built-in catalog.
@@ -112,7 +112,7 @@ def _make_autogen_llm():
 
 
 def _make_adk_llm():
-    """Build a Google ADK LiteLlm model configured for DeepSeek's OpenAI-compatible API.
+    """Build a Google ADK LiteLlm model for any OpenAI-compatible API.
 
     Uses the ``openai/`` LiteLLM provider with a custom base URL so any
     OpenAI-compatible endpoint works.  Requires ``litellm>=1.75.5``.

@@ -141,11 +141,11 @@ def get_ido_connection() -> dict:
 
 
 def get_llm_config() -> dict:
-    """Return LLM config from environment (defaults to DeepSeek)."""
+    """Return LLM config from environment."""
     return {
-        "model": os.environ.get("LLM_MODEL", "deepseek-v4-pro"),
-        "api_key": os.environ.get("LLM_API_KEY", os.environ.get("DEEPSEEK_API_KEY", "")),
-        "base_url": os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1"),
+        "model": os.environ.get("LLM_MODEL", ""),
+        "api_key": os.environ.get("LLM_API_KEY", ""),
+        "base_url": os.environ.get("LLM_BASE_URL", ""),
         "temperature": float(os.environ.get("LLM_TEMPERATURE", "0")),
     }
 

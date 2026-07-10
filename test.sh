@@ -9,7 +9,7 @@
 #   ./test.sh notify                     # Fire-and-forget notification
 #   ./test.sh notify langchain           # LangChain only
 #
-# LIVE LLM TESTS  (also requires: DEEPSEEK_API_KEY or OPENAI_API_KEY):
+# LIVE LLM TESTS  (also requires: LLM_API_KEY  LLM_MODEL  LLM_BASE_URL):
 #   ./test.sh park                       # Agent parks a surface — all frameworks
 #   ./test.sh park adk                   # ADK only
 #   ./test.sh park autogen expense       # AutoGen, expense approval scenario

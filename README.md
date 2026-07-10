@@ -1,6 +1,6 @@
 # Ido Client
 
-Python client library for [Ido](https://ido.so) — the AI-to-human interaction gateway.
+Python client library for [Ido](https://ido.prometheanlep.com) — the AI-to-human interaction gateway.
 
 An AI agent uses Ido to **pause for a human decision and resume when it arrives**.
 The agent sends a surface (form, approval, or notification), parks itself, and is
@@ -120,7 +120,9 @@ See [docs/patterns.md](docs/patterns.md) for all five patterns with Mermaid diag
 export IDO_API_KEY=ido_k_...
 export IDO_BASE_URL=http://localhost:8645
 export IDO_USER_ID=you@example.com
-export DEEPSEEK_API_KEY=sk-...   # or OPENAI_API_KEY + LLM_MODEL + LLM_BASE_URL
+export LLM_MODEL=gpt-4o              # or any OpenAI-compatible model
+export LLM_API_KEY=sk-...
+export LLM_BASE_URL=https://api.openai.com/v1
 
 # Run a park scenario
 python examples/langchain/1_park_external_poll.py
