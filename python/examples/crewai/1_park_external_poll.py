@@ -5,8 +5,9 @@ Step 1  python examples/crewai/1_park_external_poll.py
 
 Step 2  python examples/resume.py --poll \\
               --resume-script examples/crewai/_resume.py
-          Polls Ido, detects completed task, resumes the same agent
-          (same make_agent() from _config.py) with the human's response.
+          Polls Ido, detects completed task, resumes the same agent.
+
+Requires:  pip install ido-client[crewai]
 """
 
 from __future__ import annotations
@@ -16,20 +17,34 @@ import os
 from pathlib import Path
 import sys
 
+# ── Framework imports ──────────────────────────────────────
+from crewai import Agent, Crew, Task, LLM
+from ido_client.adapters.crewai import create_tools
+
+# ── Shared helpers ─────────────────────────────────────────
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from _shared import get_user_prompt, get_ido_connection, get_ido_web_url, print_banner, save_session_history
-from _config import make_agent
+from _shared import get_user_prompt, get_ido_connection, get_ido_web_url, print_banner, save_session_history, get_llm_config, get_system_prompt
 
 _SCENARIO = os.environ.get("IDO_SCENARIO", "expense")
 
 
 async def main() -> None:
-    from crewai import Crew, Task
-    from ido_client.adapters.crewai import create_tools
+    # ── LLM ───────────────────────────────────────────────
+    cfg = get_llm_config()
+    llm = LLM(model=cfg["model"], api_key=cfg["api_key"], base_url=cfg["base_url"])
 
+    # ── Connect Ido via CrewAI's MCP client ───────────────
     conn = get_ido_connection()
     tools = await create_tools(**conn)
-    agent = make_agent(tools, mode="park", scenario=_SCENARIO)
+
+    # ── Build agent ──────────────────────────────────────
+    agent = Agent(
+        role="Helpful Assistant",
+        goal="Help users via Ido HITL surfaces.",
+        backstory=get_system_prompt("park", _SCENARIO),
+        tools=tools,
+        llm=llm,
+    )
     user_prompt = get_user_prompt(_SCENARIO)
     print_banner(1, "Park + external poll", "CrewAI", user_prompt)
 
@@ -43,7 +58,6 @@ async def main() -> None:
     output = str(result)
     print(f"  Agent: {output[:200]}")
 
-    # Save what we can so _resume.py has context
     save_session_history("crewai", [
         {"role": "user", "content": user_prompt},
         {"role": "agent", "content": output},

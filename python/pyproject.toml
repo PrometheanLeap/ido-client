@@ -32,6 +32,7 @@ adk = ["google-adk>=0.1", "litellm>=1.75.5"]
 crewai = ["crewai>=0.70"]
 langchain = ["langchain>=0.3", "langchain-core>=0.3"]
 autogen = ["autogen-agentchat>=0.7", "autogen-ext[openai,mcp]>=0.7"]
+pydanticai = ["pydantic-ai>=2.9"]
 dev = [
     "pytest>=8",
     "pytest-asyncio>=0.23",

@@ -1,0 +1,19 @@
+{
+  "name": "ido-client-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "raw:notify": "tsx raw/5_notification.ts",
+    "raw:park": "tsx raw/1_park_external_poll.ts",
+    "vercel:notify": "tsx vercel-ai/5_notification.ts",
+    "vercel:park": "tsx vercel-ai/1_park_external_poll.ts",
+    "langchain:notify": "tsx langchain/5_notification.ts",
+    "langchain:park": "tsx langchain/1_park_external_poll.ts"
+  },
+  "dependencies": {
+    "ido-client": "file:.."
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0"
+  }
+}

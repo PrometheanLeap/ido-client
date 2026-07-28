@@ -1,5 +1,5 @@
-PYTEST = .venv/bin/pytest
-PIP    = .venv/bin/pip
+PYTEST = ../.venv/bin/pytest
+PIP    = ../.venv/bin/pip
 
 .PHONY: mock live install-frameworks uninstall-frameworks clean
 

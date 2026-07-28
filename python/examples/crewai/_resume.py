@@ -13,6 +13,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent))  # for _config
 from _shared import get_ido_connection, print_resume_banner, load_session_history, format_history_context, get_llm_config
 from _config import make_agent
 

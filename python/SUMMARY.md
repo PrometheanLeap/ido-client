@@ -18,7 +18,8 @@ src/ido_client/
     ├── langchain.py  MultiServerMCPClient → MCP HTTP
     ├── adk.py        McpToolset → MCP HTTP
     ├── autogen.py    mcp_server_tools → MCP HTTP
-    └── crewai.py     streamable_http_client → MCP HTTP
+    ├── crewai.py     streamable_http_client → MCP HTTP
+    └── pydanticai.py MCPToolset → MCP HTTP
 ```
 
 ## MCP Tools (6, matching Ido server)

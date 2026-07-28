@@ -53,6 +53,7 @@ All four adapters connect to the Ido MCP server and discover the same 6 tools:
 | **ADK** | `McpToolset` (google-adk) | MCP HTTP | InMemory — re-inject context on resume |
 | **AutoGen** | `mcp_server_tools` (autogen-ext) | MCP HTTP | InMemory — re-inject context on resume |
 | **CrewAI** | `streamable_http_client` (mcp) | MCP HTTP | InMemory — re-inject context on resume |
+| **PydanticAI** | `MCPToolset` (pydantic-ai) | MCP HTTP | InMemory — re-inject context on resume |
 
 > Only LangChain (via LangGraph) persists the full conversation graph across restarts.
 

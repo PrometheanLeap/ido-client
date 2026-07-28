@@ -282,6 +282,50 @@ class TestLiveParkCrewAi:
         )
 
 
+class TestLiveParkPydanticAi:
+    @pytest.mark.asyncio
+    async def test_park(self, client):
+        _require_env()
+        pytest.importorskip("pydantic_ai")
+        from pydantic_ai import Agent
+        from pydantic_ai.mcp import MCPToolset, StreamableHttpTransport
+        from pydantic_ai.models.openai import OpenAIChatModel
+        from pydantic_ai.providers.openai import OpenAIProvider
+        from ido_client.config import IDO_API_KEY_HEADER
+
+        toolset = MCPToolset(
+            client=StreamableHttpTransport(
+                url=f"{BASE_URL}/api/v1/mcp",
+                headers={IDO_API_KEY_HEADER: API_KEY},
+            ),
+        )
+        model = OpenAIChatModel(
+            model_name=LLM_MODEL,
+            provider=OpenAIProvider(base_url=LLM_BASE, api_key=LLM_KEY),
+        )
+        agent = Agent(
+            model=model,
+            toolsets=[toolset],
+            system_prompt=SYSTEM_PARK,
+        )
+
+        print(f"\n  [PydanticAI] LLM deciding tools...")
+        result = await agent.run(USER_PROMPT)
+        for msg in result.new_messages():
+            text = str(msg)
+            if text:
+                print(f"  [PydanticAI] {text[:300]}")
+            # Extract task_id from ido_send_task response
+            if hasattr(msg, "parts"):
+                for part in msg.parts:
+                    if hasattr(part, "tool_name") and part.tool_name == "ido_send_task":
+                        content = getattr(part, "content", {})
+                        tid = content.get("task_id", "") if isinstance(content, dict) else ""
+                        if tid:
+                            _save_park_state("pydanticai", tid)
+                            print(f"  [PydanticAI] Parked: task_id={tid}")
+
+
 # ═══════════════════════════════════════════════════════════════
 # Pattern 5 — Notification (fire-and-forget, no LLM needed)
 # ═══════════════════════════════════════════════════════════════

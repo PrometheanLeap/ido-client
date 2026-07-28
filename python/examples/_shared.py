@@ -27,62 +27,101 @@ _SCENARIOS: dict[str, dict] = {
     # surface: approval — manager approves or rejects
     "expense": {
         "user_prompt": "I need approval for a $1,200 annual GitHub Copilot Enterprise licence. Build the business case and submit it for manager approval.",
-        "park_context": (
-            "You are an expense management assistant. "
-            "Your task: submit a $1,200 GitHub Copilot Enterprise annual licence for manager approval. "
-            "Business case: reduces developer boilerplate time by ~30%; pays back in under two weeks per developer. "
-            "Use surface_type='approval' with a clear context block showing cost, vendor, and ROI."
-        ),
+        "park_context": "You are an expense management assistant.",
         "resume_context": (
-            "You are an expense management assistant. "
             "The manager has responded to the GitHub Copilot approval request. "
             "If approved: confirm and provide purchase steps. "
             "If rejected: acknowledge and suggest a lower-cost alternative."
         ),
     },
-    # surface: form — trade decision with enum dropdowns
+    # surface: form — trade decision
     "stock": {
         "user_prompt": "Review today's tech stock performance for AAPL, MSFT, and NVDA, then ask me whether I want to make any trades.",
-        "park_context": (
-            "You are a portfolio assistant. "
-            "Summarise recent performance for AAPL, MSFT, and NVDA (use your knowledge). "
-            "Create an Ido form so the user can make a trade decision. "
-            "Form fields: stock (enum: AAPL/MSFT/NVDA/NONE), action (enum: buy/sell/hold), "
-            "quantity (number), notes (string, optional)."
-        ),
-        "resume_context": (
-            "You are a portfolio assistant. "
-            "The user has submitted their trade instruction. "
-            "Confirm the trade details, estimate cost or proceeds, and confirm it is queued."
-        ),
+        "park_context": "You are a portfolio assistant.",
+        "resume_context": "Confirm the trade details, estimate cost or proceeds, and confirm it is queued.",
     },
-    # surface: form — conditional fields for reschedule
+    # surface: form — conditional fields
     "reschedule": {
-        "user_prompt": "The team outdoor lunch is booked for tomorrow at noon. Check the weather and ask the user whether we should keep it or move it.",
-        "park_context": (
-            "You are a scheduling assistant. "
-            "The team has an outdoor lunch tomorrow at noon. "
-            "Based on a typical mid-summer London forecast (60 % chance of rain), recommend rescheduling. "
-            "Only show fields conditionally: if the user wants to reschedule, show new_slot and notify_team; if they want to keep it, show message. "
-            "Form fields: decision (enum: keep_as_is/reschedule), "
-            "new_slot (enum: Thursday 12pm/Friday 12pm/Next Monday 12pm), "
-            "notify_team (enum: yes/no), message (string, optional)."
-        ),
+        "user_prompt": "The team outdoor lunch is tomorrow at noon. Check the weather and ask the user whether we should keep it or move it.",
+        "park_context": "You are a scheduling assistant.",
         "resume_context": (
-            "You are a scheduling assistant. "
             "The user has decided about the outdoor lunch. "
-            "If rescheduled: confirm the new slot and draft a short message to the team. "
+            "If rescheduled: confirm the new slot and draft a short message. "
             "If keeping: note the weather risk and suggest a backup plan."
         ),
     },
     # surface: form — simple demo
     "form_demo": {
         "user_prompt": f"Ask {os.environ.get('IDO_USER_ID', 'the user')} for their name and favourite colour.",
-        "park_context": (
-            "Ask the user for their name and favourite colour via an Ido form "
-            "(surface_type='form', two string fields: name and colour)."
-        ),
+        "park_context": "You are a friendly assistant.",
         "resume_context": "Greet the user by name and comment warmly on their favourite colour.",
+    },
+
+    # ── Rich scenarios — agent discovers layouts from skills guide ──
+
+    "deploy": {
+        "user_prompt": (
+            "Release v2.4.0 is ready for production. 23 commits, 47 files changed. "
+            "Auth OIDC refresh (medium risk), new /api/v2/surfaces endpoint (low risk), "
+            "DB migration adding indexes (medium risk), dashboard redesign (low risk). "
+            "CI passed, staging verified. Submit for manager approval."
+        ),
+        "park_context": "You are a DevOps release manager.",
+        "resume_context": "The manager has responded to the deployment approval.",
+    },
+
+    "budget": {
+        "user_prompt": (
+            "Marketing requests $45,000 for Q3 digital campaign. "
+            "Breakdown: Google Ads $18k, LinkedIn Ads $12k, Content $8k, "
+            "Landing page $4k, Analytics $3k. Q2 drove 340% ROI. "
+            "Already approved by Manager and Finance Lead — needs CFO sign-off."
+        ),
+        "park_context": "You are a finance approval assistant.",
+        "resume_context": "The CFO has responded to the budget request.",
+    },
+
+    "product": {
+        "user_prompt": (
+            "Show me our Q2 product catalogue. We have 4 SKUs: "
+            "CloudSync Pro ($29/mo, 4.8★, bestseller), CloudSync Basic ($9/mo, 4.5★), "
+            "DataViz Enterprise ($199/mo, 4.9★), and API Gateway ($49/mo, 4.6★). "
+            "Include a comparison grid and let me pick which to promote next quarter."
+        ),
+        "park_context": "You are a product marketing assistant.",
+        "resume_context": "The user has selected products to promote.",
+    },
+
+    "incident": {
+        "user_prompt": (
+            "Critical incident: payment-processing latency spiked to 2.3s at 14:32 UTC. "
+            "Affected services: Stripe API, order-confirmation queue. "
+            "Recovery team engaged. Current status: investigating. Severity: critical. "
+            "Notify the on-call manager immediately — no response needed."
+        ),
+        "park_context": "You are an incident response assistant.",
+        "resume_context": "",
+    },
+
+    "conference": {
+        "user_prompt": (
+            "Register me for DevCon 2026. Options: General ($299), VIP ($799), "
+            "Workshop ($499). I need to provide name, email, ticket choice, "
+            "dietary requirements, and t-shirt size (S-XXL)."
+        ),
+        "park_context": "You are a conference registration assistant.",
+        "resume_context": "Confirm the registration and calculate any extras.",
+    },
+
+    "contract": {
+        "user_prompt": (
+            "Draft a software licence agreement for Acme Corp. "
+            "Term: 12 months, seats: 50, price: $75,000. "
+            "They need to sign off on the terms, enter their company name and tax ID, "
+            "and upload a purchase order. Include a signature block."
+        ),
+        "park_context": "You are a contract management assistant.",
+        "resume_context": "Process the signed agreement and confirm execution.",
     },
 }
 
@@ -130,6 +169,27 @@ def save_session_history(framework: str, history: list) -> None:
     path = f"/tmp/ido_{framework}_history.json"
     with open(path, "w") as f:
         json.dump(history, f)
+
+
+def load_session_history(framework: str) -> list:
+    """Load previously saved conversation history."""
+    path = f"/tmp/ido_{framework}_history.json"
+    if os.path.isfile(path):
+        with open(path) as f:
+            return json.load(f)
+    return []
+
+
+def format_history_context(history: list) -> str:
+    """Format conversation history as readable context for resume."""
+    if not history:
+        return "(no prior conversation)"
+    lines = []
+    for entry in history:
+        role = entry.get("role", "unknown")
+        content = entry.get("content", "")
+        lines.append(f"[{role}]: {content[:300]}")
+    return "\n".join(lines)
 
 
 def get_ido_connection() -> dict:

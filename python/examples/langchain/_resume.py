@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent))  # for _config
 from _shared import get_ido_connection, print_resume_banner
 from _config import DB_PATH, THREAD_ID, make_agent, init_db
 

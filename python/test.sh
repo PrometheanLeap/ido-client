@@ -40,7 +40,7 @@
 
 set -euo pipefail
 
-PYTEST="${PYTEST:-.venv/bin/pytest}"
+PYTEST="${PYTEST:-../.venv/bin/pytest}"
 CMD="${1:-help}"
 FW="${2:-}"
 SCENARIO="${3:-}"
@@ -50,12 +50,13 @@ SCENARIO="${3:-}"
 # Map framework name → pytest -k filter
 fw_filter() {
     case "$1" in
-        langchain) echo "LangChain" ;;
-        adk)       echo "Adk" ;;
-        autogen)   echo "AutoGen" ;;
-        crewai)    echo "CrewAi" ;;
-        "")        echo "" ;;
-        *)  echo "Unknown framework '$1'. Use: langchain  adk  autogen  crewai" >&2; exit 1 ;;
+        langchain)   echo "LangChain" ;;
+        adk)         echo "Adk" ;;
+        autogen)     echo "AutoGen" ;;
+        crewai)      echo "CrewAi" ;;
+        pydanticai)  echo "PydanticAi" ;;
+        "")          echo "" ;;
+        *)  echo "Unknown framework '$1'. Use: langchain  adk  autogen  crewai  pydanticai" >&2; exit 1 ;;
     esac
 }
 
@@ -100,7 +101,7 @@ case "$CMD" in
     install)
         echo "Installing all framework dependencies..."
         PIP="${PYTEST%/pytest}"/pip
-        $PIP install -e ".[adk,autogen,crewai,langchain,callback]"
+        $PIP install -e ".[adk,autogen,crewai,langchain,pydanticai,callback]"
         ;;
 
     uninstall)

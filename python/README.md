@@ -29,6 +29,7 @@ Each adapter connects to the Ido MCP server using the framework's **native MCP c
 | Google ADK | `pip install ido-client[adk]` | `McpToolset` |
 | AutoGen | `pip install ido-client[autogen]` | `mcp_server_tools` |
 | CrewAI | `pip install ido-client[crewai]` | `streamable_http_client` |
+| PydanticAI | `pip install ido-client[pydanticai]` | `MCPToolset` |
 
 All four expose the same 6 MCP tools to the LLM:
 `ido_get_skills_guide` · `ido_send_task` · `ido_check_task` ·
@@ -84,7 +85,8 @@ A separate process resumes it when the manager responds.
        ▼
   Framework Adapter          ←── native MCP client (no wrapping)
   (LangChain / ADK /
-   AutoGen / CrewAI)
+   AutoGen / CrewAI /
+   PydanticAI)
        │ MCP over HTTP
        ▼
   Ido MCP Server             ←── /api/v1/mcp
